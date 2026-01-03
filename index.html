@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProfiLearn - Онлайн-курси для професіоналів</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #2d3748;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7); }
+            70% { box-shadow: 0 0 0 12px rgba(102, 126, 234, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0); }
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        /* ШАПКА */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            padding: 18px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+            flex-shrink: 0;
+            margin-right: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            align-items: center;
+            flex-shrink: 0;
+            min-width: max-content;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+            white-space: nowrap;
+            padding: 8px 0;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* МОБІЛЬНА НАВІГАЦІЯ */
+        @media (max-width: 768px) {
+            nav {
+                justify-content: flex-start;
+                padding: 0 15px;
+            }
+            .nav-links {
+                gap: 24px;
+            }
+            .nav-links a {
+                font-size: 15px;
+            }
+            .logo {
+                font-size: 22px;
+                margin-right: 15px;
+            }
+        }
+
+        /* ГЕРОЙ СЕКЦІЯ */
+        .hero {
+            margin-top: 80px;
+            padding: 120px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 20px;
+            animation: float 4s ease-in-out infinite;
+            font-weight: 800;
+            letter-spacing: -1px;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .hero p {
+            font-size: 22px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 48px;
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.6);
+        }
+
+        /* СЕКЦІЇ */
+        .section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 60px;
+            color: #2d3748;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* КАТЕГОРІЇ */
+        .categories {
+            background: white;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .category-card {
+            background: white;
+            padding: 50px 30px;
+            border-radius: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(102, 126, 234, 0.2);
+            border-color: #667eea;
+        }
+
+        .category-icon {
+            font-size: 56px;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ПОПУЛЯРНІ КУРСИ */
+        .popular-courses {
+            background: #f8f9fa;
+        }
+
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        .slider-wrapper {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .course-card-slider {
+            min-width: 100%;
+            background: white;
+            padding: 60px 50px;
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .course-image {
+            flex: 1;
+            min-width: 300px;
+            height: 320px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .course-image i {
+            font-size: 120px;
+        }
+
+        .course-info {
+            flex: 1;
+        }
+
+        .course-info h3 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: #2d3748;
+        }
+
+        .course-price {
+            font-size: 40px;
+            font-weight: 800;
+            color: #f5576c;
+            margin: 20px 0;
+        }
+
+        .slider-buttons {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .slider-btn {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            padding: 14px 32px;
+            margin: 0 12px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .slider-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* ВИКЛАДАЧІ */
+        .teachers {
+            background: white;
+        }
+
+        .teachers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .teacher-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0;
+        }
+
+        .teacher-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+        }
+
+        .teacher-avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .teacher-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .teacher-card:hover .teacher-avatar img {
+            transform: scale(1.1);
+        }
+
+        /* ЦІНИ */
+        .pricing {
+            background: #f8f9fa;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 16px;
+            padding: 50px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .pricing-card.featured {
+            border: 3px solid #667eea;
+            position: relative;
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured::before {
+            content: 'НАЙПОПУЛЯРНІШИЙ';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #667eea;
+            color: white;
+            padding: 6px 24px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* ФОРМА РЕЄСТРАЦІЇ */
+        .registration {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .registration .section-title {
+            color: white;
+        }
+
+        .registration .section-title::after {
+            background: white;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.95);
+            padding: 50px 40px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+            color: #2d3748;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group input::placeholder,
+        .form-group select::placeholder {
+            color: #a0aec0;
+            font-size: 16px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 18px;
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .form-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.6);
+        }
+
+        /* ФУТЕР */
+        footer {
+            background: #1a202c;
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .social-links {
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .social-links a i {
+            color: white;
+            font-size: 20px;
+        }
+
+        /* АДАПТИВ */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            .hero p {
+                font-size: 18px;
+            }
+            .section {
+                padding: 60px 20px;
+            }
+            .section-title {
+                font-size: 32px;
+            }
+            .course-card-slider {
+                flex-direction: column;
+                padding: 40px 30px;
+            }
+            .course-image {
+                min-width: auto;
+                width: 100%;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ШАПКА -->
+    <header>
+        <nav>
+            <div class="logo">ProfiLearn</div>
+            <ul class="nav-links">
+                <li><a href="#categories">Категорії</a></li>
+                <li><a href="#popular">Популярні курси</a></li>
+                <li><a href="#teachers">Викладачі</a></li>
+                <li><a href="#pricing">Ціни</a></li>
+                <li><a href="#register">Реєстрація</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ГЕРОЙ СЕКЦІЯ -->
+    <section class="hero">
+        <h1>Освоюй нові професії онлайн!</h1>
+        <p>Навчайся у топових викладачів з усього світу</p>
+        <button class="cta-button" onclick="document.getElementById('register').scrollIntoView({behavior: 'smooth'})">
+            Записатися на курс
+        </button>
+    </section>
+
+    <!-- КАТЕГОРІЇ -->
+    <section id="categories" class="section categories">
+        <h2 class="section-title">Наші категорії курсів</h2>
+        <div class="categories-grid">
+            <div class="category-card" onclick="alert('Перехід до курсів програмування!')">
+                <i class="fa-solid fa-code category-icon"></i>
+                <h3>Програмування</h3>
+                <p>Python, JavaScript, Java, C++ та інші мови</p>
+            </div>
+            <div class="category-card" onclick="alert('Перехід до курсів дизайну!')">
+                <i class="fa-solid fa-palette category-icon"></i>
+                <h3>Дизайн</h3>
+                <p>UI/UX, графічний дизайн, 3D моделювання</p>
+            </div>
+            <div class="category-card" onclick="alert('Перехід до курсів малювання!')">
+                <i class="fa-solid fa-pencil category-icon"></i>
+                <h3>Малювання</h3>
+                <p>Цифрове малювання, анімація, ілюстрація</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОПУЛЯРНІ КУРСИ -->
+    <section id="popular" class="section popular-courses">
+        <h2 class="section-title">Популярні курси цього місяця</h2>
+        <div class="slider-container">
+            <div class="slider-wrapper" id="slider">
+                <div class="course-card-slider">
+                    <div class="course-image">
+                        <i class="fa-brands fa-python"></i>
+                    </div>
+                    <div class="course-info">
+                        <h3>Python Pro</h3>
+                        <p>Повний курс з Python від Junior до Senior рівня</p>
+                        <div class="course-price">
+                            2 999₴ <span>5 999₴</span>
+                        </div>
+                        <button class="cta-button">Записатися зараз!</button>
+                    </div>
+                </div>
+                <div class="course-card-slider">
+                    <div class="course-image">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <div class="course-info">
+                        <h3>UI/UX Ninja</h3>
+                        <p>Створюй круті інтерфейси як професіонал</p>
+                        <div class="course-price">
+                            3 499₴ <span>6 999₴</span>
+                        </div>
+                        <button class="cta-button">Записатися зараз!</button>
+                    </div>
+                </div>
+                <div class="course-card-slider">
+                    <div class="course-image">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <div class="course-info">
+                        <h3>Game Dev Hero</h3>
+                        <p>Розробка ігор на Unity та Unreal Engine</p>
+                        <div class="course-price">
+                            4 999₴ <span>8 999₴</span>
+                        </div>
+                        <button class="cta-button">Записатися зараз!</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slider-buttons">
+            <button class="slider-btn" onclick="slidePrev()"><i class="fa-solid fa-chevron-left"></i> Назад</button>
+            <button class="slider-btn" onclick="slideNext()">Вперед <i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <!-- ВИКЛАДАЧІ -->
+    <section id="teachers" class="section teachers">
+        <h2 class="section-title">Наші топові викладачі</h2>
+        <div class="teachers-grid">
+            <div class="teacher-card">
+                <div class="teacher-avatar">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face" alt="Олександр Коваль">
+                </div>
+                <div class="teacher-name">Олександр Коваль</div>
+                <div class="teacher-specialty">Senior Python Developer</div>
+                <div class="teacher-rating">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i> 4.9/5
+                </div>
+                <p>10+ років досвіду в IT, працював у Google та Amazon</p>
+            </div>
+            <div class="teacher-card">
+                <div class="teacher-avatar">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&h=200&fit=crop&crop=face" alt="Марія Шевченко">
+                </div>
+                <div class="teacher-name">Марія Шевченко</div>
+                <div class="teacher-specialty">UI/UX Designer</div>
+                <div class="teacher-rating">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i> 4.8/5
+                </div>
+                <p>Дизайнер з 8-річним стажем, співпрацювала з Fortune 500</p>
+            </div>
+            <div class="teacher-card">
+                <div class="teacher-avatar">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=face" alt="Дмитро Петров">
+                </div>
+                <div class="teacher-name">Дмитро Петров</div>
+                <div class="teacher-specialty">3D Artist</div>
+                <div class="teacher-rating">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i> 4.9/5
+                </div>
+                <p>Художник-аніматор, працював над голівудськими проектами</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ЦІНИ -->
+    <section id="pricing" class="section pricing">
+        <h2 class="section-title">Обери свій план</h2>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="plan-name">Стартовий</div>
+                <div class="plan-price">999₴</div>
+                <div>за місяць</div>
+                <ul class="plan-features">
+                    <li>Доступ до 3 курсів</li>
+                    <li>Базова підтримка</li>
+                    <li>Сертифікати про проходження</li>
+                </ul>
+                <button class="cta-button">Обрати план</button>
+            </div>
+            <div class="pricing-card featured">
+                <div class="plan-name">Професіонал</div>
+                <div class="plan-price">2 499₴</div>
+                <div>за місяць</div>
+                <ul class="plan-features">
+                    <li>Необмежений доступ</li>
+                    <li>Персональний ментор</li>
+                    <li>Проекти у портфоліо</li>
+                    <li>Преміум підтримка 24/7</li>
+                </ul>
+                <button class="cta-button">Обрати план</button>
+            </div>
+            <div class="pricing-card">
+                <div class="plan-name">Premium</div>
+                <div class="plan-price">4 999₴</div>
+                <div>за місяць</div>
+                <ul class="plan-features">
+                    <li>Все як у "Професіонал"</li>
+                    <li>Гарантоване працевлаштування</li>
+                    <li>Індивідуальний навчальний план</li>
+                    <li>Доступ до закритої спільноти</li>
+                </ul>
+                <button class="cta-button">Обрати план</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФОРМА РЕЄСТРАЦІЇ -->
+    <section id="register" class="section registration">
+        <h2 class="section-title">Запис на курс</h2>
+        <div class="form-container">
+            <form onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Ваше ім'я</label>
+                    <input type="text" id="name" required placeholder="Введіть ваше ім'я">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Телефон</label>
+                    <input type="tel" id="phone" required placeholder="+380XX XXX XX XX">
+                </div>
+                <div class="form-group">
+                    <label for="course">Оберіть курс</label>
+                    <select id="course" required>
+                        <option value="">-- Оберіть курс --</option>
+                        <option value="python">Python Pro</option>
+                        <option value="uiux">UI/UX Ninja</option>
+                        <option value="gamedev">Game Dev Hero</option>
+                        <option value="design">Графічний дизайн</option>
+                        <option value="drawing">Цифрове малювання</option>
+                    </select>
+                </div>
+                <button type="submit" class="form-submit">Зареєструватися</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ФУТЕР -->
+    <footer>
+        <p>&copy; 2024 ProfiLearn. Усі права захищені.</p>
+        <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+        <p>Зроблено з любов'ю для вашого розвитку</p>
+    </footer>
+
+    <script>
+        // Слайдер
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.course-card-slider');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            const wrapper = document.getElementById('slider');
+            wrapper.style.transform = `translateX(-${index * 100}%)`;
+        }
+
+        function slideNext() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        function slidePrev() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        // Автоматична прокрутка
+        setInterval(slideNext, 5000);
+
+        // Обробка форми
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert(`Вітаємо, ${document.getElementById('name').value}! Ви успішно зареєструвалися на курс. Ми зв'яжемося з вами найближчим часом!`);
+        }
+
+        // Плавна прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
